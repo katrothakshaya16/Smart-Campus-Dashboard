@@ -1,0 +1,383 @@
+
+/* 1. CSS DESIGN TOKENS */
+
+:root {
+    --primary-color: #2563eb;
+    --bg-color: #f1f5f9;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --secondary-text: #64748b;
+    --border-color: #e2e8f0;
+
+    --spacing-small: 10px;
+    --spacing-medium: 20px;
+    --spacing-large: 40px;
+
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 2. GENERAL STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+
+/* 3. HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.logo h2 {
+    color: var(--primary-color);
+}
+
+.logo span {
+    font-size: 13px;
+    color: var(--secondary-text);
+}
+
+.navbar {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--primary-color);
+}
+
+
+/* 4. THEME BUTTON */
+
+#theme-toggle {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.05);
+}
+
+
+/* 5. DASHBOARD */
+
+.dashboard {
+    padding: var(--spacing-large) 5%;
+}
+
+.welcome {
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    color: var(--secondary-text);
+}
+
+
+/* 6. DASHBOARD CARDS */
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--secondary-text);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.card a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+
+/* 7. FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    color: var(--secondary-text);
+}
+
+
+/* 8. RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+/* DARK MODE THEME */
+
+[data-theme="dark"] {
+    --primary-color: #60a5fa;
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --secondary-text: #cbd5e1;
+    --border-color: #334155;
+
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Smooth theme transitions */
+
+.header,
+.card,
+.footer,
+#theme-toggle,
+.navbar a {
+    transition: background-color 0.3s ease,
+                color 0.3s ease,
+                border-color 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+
+/* HAS SELECTOR */
+
+/* Highlight cards containing icons */
+.card:has(.card-icon) {
+    border-top: 4px solid var(--primary-color);
+}
+
+/* Give announcement card a special background */
+.card:has(a[href*="forum"]) {
+    background-color: var(--bg-color);
+}
+
+/* Highlight a card when hovered */
+.card:has(a:hover) {
+    border-color: var(--primary-color);
+}
+
+
+/* CONTAINER QUERIES */
+
+/* When card container is narrow */
+@container (max-width: 600px) {
+
+    .card {
+        padding: 18px;
+    }
+
+    .card h2 {
+        font-size: 18px;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+}
+
+/* When card container is wide */
+@container (min-width: 601px) {
+
+    .card {
+        padding: 30px;
+    }
+
+    .card h2 {
+        font-size: 22px;
+    }
+
+}
+
+
+/* ENTRANCE ANIMATION */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply animation to cards */
+
+.card {
+    animation: fadeInUp 0.7s ease forwards;
+}
+
+/* Stagger card animations */
+
+.card:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+
+
+/* BUTTON HOVER EFFECTS */
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        padding: 25px 4%;
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 480px) {
+
+    .logo h2 {
+        font-size: 20px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .navbar a {
+        font-size: 14px;
+    }
+
+    #theme-toggle {
+        width: 100%;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+}
+
+
